@@ -272,6 +272,43 @@ namespace Shotstack
             : throw new global::System.InvalidOperationException($"Expected union variant 'TiktokDestination' but the value was {ToString()}.");
 
         /// <summary>
+        /// Send videos to YouTube. YouTube is in beta and is enabled on request. Connect your YouTube channel in the [dashboard](https://app.shotstack.io/integrations), not in the request.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Shotstack.YoutubeDestination? YoutubeDestination { get; init; }
+#else
+        public global::Shotstack.YoutubeDestination? YoutubeDestination { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(YoutubeDestination))]
+#endif
+        public bool IsYoutubeDestination => YoutubeDestination != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickYoutubeDestination(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Shotstack.YoutubeDestination? value)
+        {
+            value = YoutubeDestination;
+            return IsYoutubeDestination;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Shotstack.YoutubeDestination PickYoutubeDestination() => YoutubeDestination is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'YoutubeDestination' but the value was {ToString()}.");
+
+        /// <summary>
         /// Send videos and assets to [Akamai NetStorage](https://techdocs.akamai.com/netstorage/docs). Send files to your NetStorage upload directory with a custom path and filename. Akamai credentials are required and added via the [dashboard](https://dashboard.shotstack.io/integrations/akamai-netstorage), not in the request.
         /// </summary>
 #if NET6_0_OR_GREATER
@@ -508,6 +545,29 @@ namespace Shotstack
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator Destinations(global::Shotstack.YoutubeDestination value) => new Destinations((global::Shotstack.YoutubeDestination?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Shotstack.YoutubeDestination?(Destinations @this) => @this.YoutubeDestination;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Destinations(global::Shotstack.YoutubeDestination? value)
+        {
+            YoutubeDestination = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Destinations FromYoutubeDestination(global::Shotstack.YoutubeDestination? value) => new Destinations(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator Destinations(global::Shotstack.AkamaiNetStorageDestination value) => new Destinations((global::Shotstack.AkamaiNetStorageDestination?)value);
 
         /// <summary>
@@ -562,6 +622,7 @@ namespace Shotstack
             global::Shotstack.GoogleDriveDestination? googleDriveDestination,
             global::Shotstack.VimeoDestination? vimeoDestination,
             global::Shotstack.TiktokDestination? tiktokDestination,
+            global::Shotstack.YoutubeDestination? youtubeDestination,
             global::Shotstack.AkamaiNetStorageDestination? akamaiNetStorageDestination,
             global::Shotstack.AzureBlobStorageDestination? azureBlobStorageDestination
             )
@@ -573,6 +634,7 @@ namespace Shotstack
             GoogleDriveDestination = googleDriveDestination;
             VimeoDestination = vimeoDestination;
             TiktokDestination = tiktokDestination;
+            YoutubeDestination = youtubeDestination;
             AkamaiNetStorageDestination = akamaiNetStorageDestination;
             AzureBlobStorageDestination = azureBlobStorageDestination;
         }
@@ -583,6 +645,7 @@ namespace Shotstack
         public object? Object =>
             AzureBlobStorageDestination as object ??
             AkamaiNetStorageDestination as object ??
+            YoutubeDestination as object ??
             TiktokDestination as object ??
             VimeoDestination as object ??
             GoogleDriveDestination as object ??
@@ -603,6 +666,7 @@ namespace Shotstack
             GoogleDriveDestination?.ToString() ??
             VimeoDestination?.ToString() ??
             TiktokDestination?.ToString() ??
+            YoutubeDestination?.ToString() ??
             AkamaiNetStorageDestination?.ToString() ??
             AzureBlobStorageDestination?.ToString()
             ;
@@ -612,7 +676,7 @@ namespace Shotstack
         /// </summary>
         public bool Validate()
         {
-            return IsShotstackDestination || IsMuxDestination || IsS3Destination || IsGoogleCloudStorageDestination || IsGoogleDriveDestination || IsVimeoDestination || IsTiktokDestination || IsAkamaiNetStorageDestination || IsAzureBlobStorageDestination;
+            return IsShotstackDestination || IsMuxDestination || IsS3Destination || IsGoogleCloudStorageDestination || IsGoogleDriveDestination || IsVimeoDestination || IsTiktokDestination || IsYoutubeDestination || IsAkamaiNetStorageDestination || IsAzureBlobStorageDestination;
         }
 
         /// <summary>
@@ -626,6 +690,7 @@ namespace Shotstack
             global::System.Func<global::Shotstack.GoogleDriveDestination, TResult>? googleDriveDestination = null,
             global::System.Func<global::Shotstack.VimeoDestination, TResult>? vimeoDestination = null,
             global::System.Func<global::Shotstack.TiktokDestination, TResult>? tiktokDestination = null,
+            global::System.Func<global::Shotstack.YoutubeDestination, TResult>? youtubeDestination = null,
             global::System.Func<global::Shotstack.AkamaiNetStorageDestination, TResult>? akamaiNetStorageDestination = null,
             global::System.Func<global::Shotstack.AzureBlobStorageDestination, TResult>? azureBlobStorageDestination = null,
             bool validate = true)
@@ -663,13 +728,17 @@ namespace Shotstack
             {
                 return tiktokDestination(__value6);
             }
-            else if (AkamaiNetStorageDestination is { } __value7 && akamaiNetStorageDestination != null)
+            else if (YoutubeDestination is { } __value7 && youtubeDestination != null)
             {
-                return akamaiNetStorageDestination(__value7);
+                return youtubeDestination(__value7);
             }
-            else if (AzureBlobStorageDestination is { } __value8 && azureBlobStorageDestination != null)
+            else if (AkamaiNetStorageDestination is { } __value8 && akamaiNetStorageDestination != null)
             {
-                return azureBlobStorageDestination(__value8);
+                return akamaiNetStorageDestination(__value8);
+            }
+            else if (AzureBlobStorageDestination is { } __value9 && azureBlobStorageDestination != null)
+            {
+                return azureBlobStorageDestination(__value9);
             }
 
             return default(TResult);
@@ -693,6 +762,8 @@ namespace Shotstack
 
             global::System.Action<global::Shotstack.TiktokDestination>? tiktokDestination = null,
 
+            global::System.Action<global::Shotstack.YoutubeDestination>? youtubeDestination = null,
+
             global::System.Action<global::Shotstack.AkamaiNetStorageDestination>? akamaiNetStorageDestination = null,
 
             global::System.Action<global::Shotstack.AzureBlobStorageDestination>? azureBlobStorageDestination = null,
@@ -731,13 +802,17 @@ namespace Shotstack
             {
                 tiktokDestination?.Invoke(__value6);
             }
-            else if (AkamaiNetStorageDestination is { } __value7)
+            else if (YoutubeDestination is { } __value7)
             {
-                akamaiNetStorageDestination?.Invoke(__value7);
+                youtubeDestination?.Invoke(__value7);
             }
-            else if (AzureBlobStorageDestination is { } __value8)
+            else if (AkamaiNetStorageDestination is { } __value8)
             {
-                azureBlobStorageDestination?.Invoke(__value8);
+                akamaiNetStorageDestination?.Invoke(__value8);
+            }
+            else if (AzureBlobStorageDestination is { } __value9)
+            {
+                azureBlobStorageDestination?.Invoke(__value9);
             }
         }
 
@@ -752,6 +827,7 @@ namespace Shotstack
             global::System.Action<global::Shotstack.GoogleDriveDestination>? googleDriveDestination = null,
             global::System.Action<global::Shotstack.VimeoDestination>? vimeoDestination = null,
             global::System.Action<global::Shotstack.TiktokDestination>? tiktokDestination = null,
+            global::System.Action<global::Shotstack.YoutubeDestination>? youtubeDestination = null,
             global::System.Action<global::Shotstack.AkamaiNetStorageDestination>? akamaiNetStorageDestination = null,
             global::System.Action<global::Shotstack.AzureBlobStorageDestination>? azureBlobStorageDestination = null,
             bool validate = true)
@@ -789,13 +865,17 @@ namespace Shotstack
             {
                 tiktokDestination?.Invoke(__value6);
             }
-            else if (AkamaiNetStorageDestination is { } __value7)
+            else if (YoutubeDestination is { } __value7)
             {
-                akamaiNetStorageDestination?.Invoke(__value7);
+                youtubeDestination?.Invoke(__value7);
             }
-            else if (AzureBlobStorageDestination is { } __value8)
+            else if (AkamaiNetStorageDestination is { } __value8)
             {
-                azureBlobStorageDestination?.Invoke(__value8);
+                akamaiNetStorageDestination?.Invoke(__value8);
+            }
+            else if (AzureBlobStorageDestination is { } __value9)
+            {
+                azureBlobStorageDestination?.Invoke(__value9);
             }
         }
 
@@ -820,6 +900,8 @@ namespace Shotstack
                 typeof(global::Shotstack.VimeoDestination),
                 TiktokDestination,
                 typeof(global::Shotstack.TiktokDestination),
+                YoutubeDestination,
+                typeof(global::Shotstack.YoutubeDestination),
                 AkamaiNetStorageDestination,
                 typeof(global::Shotstack.AkamaiNetStorageDestination),
                 AzureBlobStorageDestination,
@@ -847,6 +929,7 @@ namespace Shotstack
                 global::System.Collections.Generic.EqualityComparer<global::Shotstack.GoogleDriveDestination?>.Default.Equals(GoogleDriveDestination, other.GoogleDriveDestination) &&
                 global::System.Collections.Generic.EqualityComparer<global::Shotstack.VimeoDestination?>.Default.Equals(VimeoDestination, other.VimeoDestination) &&
                 global::System.Collections.Generic.EqualityComparer<global::Shotstack.TiktokDestination?>.Default.Equals(TiktokDestination, other.TiktokDestination) &&
+                global::System.Collections.Generic.EqualityComparer<global::Shotstack.YoutubeDestination?>.Default.Equals(YoutubeDestination, other.YoutubeDestination) &&
                 global::System.Collections.Generic.EqualityComparer<global::Shotstack.AkamaiNetStorageDestination?>.Default.Equals(AkamaiNetStorageDestination, other.AkamaiNetStorageDestination) &&
                 global::System.Collections.Generic.EqualityComparer<global::Shotstack.AzureBlobStorageDestination?>.Default.Equals(AzureBlobStorageDestination, other.AzureBlobStorageDestination)
                 ;
