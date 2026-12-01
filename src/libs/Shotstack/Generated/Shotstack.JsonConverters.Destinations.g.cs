@@ -78,18 +78,27 @@ namespace Shotstack.JsonConverters
             if (__jsonProps.Contains("provider")) __score6++;
             var __score7 = 0;
             if (__jsonProps.Contains("options")) __score7++;
-            if (__jsonProps.Contains("options.cpCode")) __score7++;
-            if (__jsonProps.Contains("options.filename")) __score7++;
-            if (__jsonProps.Contains("options.host")) __score7++;
-            if (__jsonProps.Contains("options.path")) __score7++;
+            if (__jsonProps.Contains("options.containsSyntheticMedia")) __score7++;
+            if (__jsonProps.Contains("options.description")) __score7++;
+            if (__jsonProps.Contains("options.madeForKids")) __score7++;
+            if (__jsonProps.Contains("options.privacy")) __score7++;
+            if (__jsonProps.Contains("options.tags")) __score7++;
+            if (__jsonProps.Contains("options.title")) __score7++;
             if (__jsonProps.Contains("provider")) __score7++;
             var __score8 = 0;
             if (__jsonProps.Contains("options")) __score8++;
-            if (__jsonProps.Contains("options.accountName")) __score8++;
-            if (__jsonProps.Contains("options.container")) __score8++;
+            if (__jsonProps.Contains("options.cpCode")) __score8++;
             if (__jsonProps.Contains("options.filename")) __score8++;
-            if (__jsonProps.Contains("options.prefix")) __score8++;
+            if (__jsonProps.Contains("options.host")) __score8++;
+            if (__jsonProps.Contains("options.path")) __score8++;
             if (__jsonProps.Contains("provider")) __score8++;
+            var __score9 = 0;
+            if (__jsonProps.Contains("options")) __score9++;
+            if (__jsonProps.Contains("options.accountName")) __score9++;
+            if (__jsonProps.Contains("options.container")) __score9++;
+            if (__jsonProps.Contains("options.filename")) __score9++;
+            if (__jsonProps.Contains("options.prefix")) __score9++;
+            if (__jsonProps.Contains("provider")) __score9++;
             var __bestScore = 0;
             var __bestIndex = -1;
             if (__score0 > __bestScore) { __bestScore = __score0; __bestIndex = 0; }
@@ -101,6 +110,7 @@ namespace Shotstack.JsonConverters
             if (__score6 > __bestScore) { __bestScore = __score6; __bestIndex = 6; }
             if (__score7 > __bestScore) { __bestScore = __score7; __bestIndex = 7; }
             if (__score8 > __bestScore) { __bestScore = __score8; __bestIndex = 8; }
+            if (__score9 > __bestScore) { __bestScore = __score9; __bestIndex = 9; }
 
             global::Shotstack.ShotstackDestination? shotstackDestination = default;
             global::Shotstack.MuxDestination? muxDestination = default;
@@ -109,6 +119,7 @@ namespace Shotstack.JsonConverters
             global::Shotstack.GoogleDriveDestination? googleDriveDestination = default;
             global::Shotstack.VimeoDestination? vimeoDestination = default;
             global::Shotstack.TiktokDestination? tiktokDestination = default;
+            global::Shotstack.YoutubeDestination? youtubeDestination = default;
             global::Shotstack.AkamaiNetStorageDestination? akamaiNetStorageDestination = default;
             global::Shotstack.AzureBlobStorageDestination? azureBlobStorageDestination = default;
             if (__bestIndex >= 0)
@@ -250,6 +261,25 @@ namespace Shotstack.JsonConverters
                 {
                     try
                     {
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Shotstack.YoutubeDestination), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Shotstack.YoutubeDestination> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Shotstack.YoutubeDestination).Name}");
+                        youtubeDestination = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
+                else if (__bestIndex == 8)
+                {
+                    try
+                    {
                         var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Shotstack.AkamaiNetStorageDestination), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Shotstack.AkamaiNetStorageDestination> ??
                                        throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Shotstack.AkamaiNetStorageDestination).Name}");
                         akamaiNetStorageDestination = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
@@ -265,7 +295,7 @@ namespace Shotstack.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 8)
+                else if (__bestIndex == 9)
                 {
                     try
                     {
@@ -286,7 +316,7 @@ namespace Shotstack.JsonConverters
                 }
             }
 
-            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
+            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && youtubeDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
             {
                 try
                 {
@@ -307,7 +337,7 @@ namespace Shotstack.JsonConverters
                 }
             }
 
-            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
+            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && youtubeDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
             {
                 try
                 {
@@ -328,7 +358,7 @@ namespace Shotstack.JsonConverters
                 }
             }
 
-            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
+            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && youtubeDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
             {
                 try
                 {
@@ -349,7 +379,7 @@ namespace Shotstack.JsonConverters
                 }
             }
 
-            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
+            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && youtubeDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
             {
                 try
                 {
@@ -370,7 +400,7 @@ namespace Shotstack.JsonConverters
                 }
             }
 
-            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
+            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && youtubeDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
             {
                 try
                 {
@@ -391,7 +421,7 @@ namespace Shotstack.JsonConverters
                 }
             }
 
-            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
+            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && youtubeDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
             {
                 try
                 {
@@ -412,7 +442,7 @@ namespace Shotstack.JsonConverters
                 }
             }
 
-            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
+            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && youtubeDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
             {
                 try
                 {
@@ -433,7 +463,28 @@ namespace Shotstack.JsonConverters
                 }
             }
 
-            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
+            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && youtubeDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Shotstack.YoutubeDestination), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Shotstack.YoutubeDestination> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Shotstack.YoutubeDestination).Name}");
+                    youtubeDestination = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && youtubeDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
             {
                 try
                 {
@@ -454,7 +505,7 @@ namespace Shotstack.JsonConverters
                 }
             }
 
-            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
+            if (shotstackDestination == null && muxDestination == null && s3Destination == null && googleCloudStorageDestination == null && googleDriveDestination == null && vimeoDestination == null && tiktokDestination == null && youtubeDestination == null && akamaiNetStorageDestination == null && azureBlobStorageDestination == null)
             {
                 try
                 {
@@ -489,6 +540,8 @@ namespace Shotstack.JsonConverters
                 vimeoDestination,
 
                 tiktokDestination,
+
+                youtubeDestination,
 
                 akamaiNetStorageDestination,
 
@@ -548,6 +601,12 @@ namespace Shotstack.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Shotstack.TiktokDestination), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Shotstack.TiktokDestination?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Shotstack.TiktokDestination).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickTiktokDestination(), typeInfo);
+            }
+            else if (value.IsYoutubeDestination)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Shotstack.YoutubeDestination), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Shotstack.YoutubeDestination?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Shotstack.YoutubeDestination).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickYoutubeDestination(), typeInfo);
             }
             else if (value.IsAkamaiNetStorageDestination)
             {

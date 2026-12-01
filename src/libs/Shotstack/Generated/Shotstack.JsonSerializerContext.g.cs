@@ -307,6 +307,10 @@ namespace Shotstack
 
             typeof(global::Shotstack.JsonConverters.VimeoDestinationPrivacyOptionsCommentsNullableJsonConverter),
 
+            typeof(global::Shotstack.JsonConverters.YoutubeDestinationOptionsPrivacyJsonConverter),
+
+            typeof(global::Shotstack.JsonConverters.YoutubeDestinationOptionsPrivacyNullableJsonConverter),
+
             typeof(global::Shotstack.JsonConverters.RenditionFormatJsonConverter),
 
             typeof(global::Shotstack.JsonConverters.RenditionFormatNullableJsonConverter),
@@ -705,6 +709,7 @@ namespace Shotstack
     #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.TiktokDestination))]
     #pragma warning restore CS0618
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.YoutubeDestination))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.AkamaiNetStorageDestination))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.AzureBlobStorageDestination))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.DestinationsDiscriminator))]
@@ -725,6 +730,8 @@ namespace Shotstack
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.VimeoDestinationPrivacyOptionsView), TypeInfoPropertyName = "VimeoDestinationPrivacyOptionsView2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.VimeoDestinationPrivacyOptionsEmbed), TypeInfoPropertyName = "VimeoDestinationPrivacyOptionsEmbed2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.VimeoDestinationPrivacyOptionsComments), TypeInfoPropertyName = "VimeoDestinationPrivacyOptionsComments2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.YoutubeDestinationOptions))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.YoutubeDestinationOptionsPrivacy), TypeInfoPropertyName = "YoutubeDestinationOptionsPrivacy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.Template))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.TemplateRender))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.Source))]

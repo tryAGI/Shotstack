@@ -19,6 +19,7 @@ namespace Shotstack
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(double))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(float))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.Size))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.Destinations), TypeInfoPropertyName = "Destinations2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.ShotstackDestination))]
@@ -32,6 +33,7 @@ namespace Shotstack
     #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.TiktokDestination))]
     #pragma warning restore CS0618
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.YoutubeDestination))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.AkamaiNetStorageDestination))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.AzureBlobStorageDestination))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.DestinationsDiscriminator))]
@@ -52,6 +54,8 @@ namespace Shotstack
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.VimeoDestinationPrivacyOptionsView), TypeInfoPropertyName = "VimeoDestinationPrivacyOptionsView2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.VimeoDestinationPrivacyOptionsEmbed), TypeInfoPropertyName = "VimeoDestinationPrivacyOptionsEmbed2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.VimeoDestinationPrivacyOptionsComments), TypeInfoPropertyName = "VimeoDestinationPrivacyOptionsComments2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.YoutubeDestinationOptions))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.YoutubeDestinationOptionsPrivacy), TypeInfoPropertyName = "YoutubeDestinationOptionsPrivacy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.Source))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.Outputs))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Shotstack.Rendition>))]
@@ -105,6 +109,7 @@ namespace Shotstack
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.VimeoDestinationPrivacyOptionsView?), TypeInfoPropertyName = "NullableVimeoDestinationPrivacyOptionsView2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.VimeoDestinationPrivacyOptionsEmbed?), TypeInfoPropertyName = "NullableVimeoDestinationPrivacyOptionsEmbed2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.VimeoDestinationPrivacyOptionsComments?), TypeInfoPropertyName = "NullableVimeoDestinationPrivacyOptionsComments2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.YoutubeDestinationOptionsPrivacy?), TypeInfoPropertyName = "NullableYoutubeDestinationOptionsPrivacy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.RenditionFormat?), TypeInfoPropertyName = "NullableRenditionFormat2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.RenditionFit?), TypeInfoPropertyName = "NullableRenditionFit2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.RenditionResolution?), TypeInfoPropertyName = "NullableRenditionResolution2")]
@@ -116,6 +121,7 @@ namespace Shotstack
     #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.TiktokDestinationOptionsPrivacyLevel?), TypeInfoPropertyName = "NullableTiktokDestinationOptionsPrivacyLevel2")]
     #pragma warning restore CS0618
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
     #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Shotstack.MuxDestinationOptionsPlaybackPolicyItem>))]
     #pragma warning restore CS0618
@@ -213,6 +219,10 @@ namespace Shotstack
 
                     || typeToConvert == typeof(global::Shotstack.VimeoDestinationPrivacyOptionsComments?)
 
+                    || typeToConvert == typeof(global::Shotstack.YoutubeDestinationOptionsPrivacy)
+
+                    || typeToConvert == typeof(global::Shotstack.YoutubeDestinationOptionsPrivacy?)
+
                     || typeToConvert == typeof(global::Shotstack.RenditionFormat)
 
                     || typeToConvert == typeof(global::Shotstack.RenditionFormat?)
@@ -288,6 +298,16 @@ namespace Shotstack
                 if (typeToConvert == typeof(global::Shotstack.VimeoDestinationPrivacyOptionsComments?))
                 {
                     return new global::Shotstack.JsonConverters.VimeoDestinationPrivacyOptionsCommentsNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Shotstack.YoutubeDestinationOptionsPrivacy))
+                {
+                    return new global::Shotstack.JsonConverters.YoutubeDestinationOptionsPrivacyJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Shotstack.YoutubeDestinationOptionsPrivacy?))
+                {
+                    return new global::Shotstack.JsonConverters.YoutubeDestinationOptionsPrivacyNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Shotstack.RenditionFormat))
