@@ -60,6 +60,7 @@ namespace Shotstack.JsonConverters
             if (__jsonProps.Contains("options")) __score4++;
             if (__jsonProps.Contains("options.filename")) __score4++;
             if (__jsonProps.Contains("options.folderId")) __score4++;
+            if (__jsonProps.Contains("options.linkSharing")) __score4++;
             if (__jsonProps.Contains("provider")) __score4++;
             var __score5 = 0;
             if (__jsonProps.Contains("options")) __score5++;
