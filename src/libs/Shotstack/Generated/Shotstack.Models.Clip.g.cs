@@ -147,6 +147,29 @@ namespace Shotstack
         public global::System.Collections.Generic.IList<global::Shotstack.Filter>? Filters { get; set; }
 
         /// <summary>
+        /// **Beta: this may still change.** How the colors of the Clip mix with the tracks below it. The values are the same as the CSS `mix-blend-mode` property. &lt;ul&gt;<br/>
+        ///   &lt;li&gt;`normal` &lt;b&gt;(default)&lt;/b&gt; - cover what is below&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`multiply` - darken, so white disappears&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`screen` - lighten, so black disappears&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`overlay` - multiply the dark areas and screen the light areas&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`darken` - keep the darker color&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`lighten` - keep the lighter color&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`color-dodge` - brighten what is below to reflect the Clip&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`color-burn` - darken what is below to reflect the Clip&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`hard-light` - like `overlay`, decided by the colors of the Clip&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`soft-light` - a softer `hard-light`&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`difference` - subtract the darker color from the lighter one&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`exclusion` - like `difference` with less contrast&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`plus-lighter` - add the colors together&lt;/li&gt;<br/>
+        /// &lt;/ul&gt;<br/>
+        /// Example: multiply
+        /// </summary>
+        /// <example>multiply</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("blendMode")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Shotstack.JsonConverters.ClipBlendModeJsonConverter))]
+        public global::Shotstack.ClipBlendMode? BlendMode { get; set; }
+
+        /// <summary>
         /// Offset an asset on the horizontal axis (left or right). Use a number or an array of [Tween](./#tocs_tween) objects to create a custom animation.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("opacity")]
@@ -255,6 +278,24 @@ namespace Shotstack
         /// <param name="filters">
         /// A list of filters to apply to the Clip, in the order they appear. Each filter has a `type` and its own properties. The same type can be used more than once and numeric properties can be animated with [Tween](./#tocs_tween) objects. If `filter` is also set, the filters in this list are applied before it.
         /// </param>
+        /// <param name="blendMode">
+        /// **Beta: this may still change.** How the colors of the Clip mix with the tracks below it. The values are the same as the CSS `mix-blend-mode` property. &lt;ul&gt;<br/>
+        ///   &lt;li&gt;`normal` &lt;b&gt;(default)&lt;/b&gt; - cover what is below&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`multiply` - darken, so white disappears&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`screen` - lighten, so black disappears&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`overlay` - multiply the dark areas and screen the light areas&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`darken` - keep the darker color&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`lighten` - keep the lighter color&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`color-dodge` - brighten what is below to reflect the Clip&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`color-burn` - darken what is below to reflect the Clip&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`hard-light` - like `overlay`, decided by the colors of the Clip&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`soft-light` - a softer `hard-light`&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`difference` - subtract the darker color from the lighter one&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`exclusion` - like `difference` with less contrast&lt;/li&gt;<br/>
+        ///   &lt;li&gt;`plus-lighter` - add the colors together&lt;/li&gt;<br/>
+        /// &lt;/ul&gt;<br/>
+        /// Example: multiply
+        /// </param>
         /// <param name="opacity">
         /// Offset an asset on the horizontal axis (left or right). Use a number or an array of [Tween](./#tocs_tween) objects to create a custom animation.
         /// </param>
@@ -283,6 +324,7 @@ namespace Shotstack
             global::Shotstack.ClipEffect? effect,
             global::Shotstack.ClipFilter? filter,
             global::System.Collections.Generic.IList<global::Shotstack.Filter>? filters,
+            global::Shotstack.ClipBlendMode? blendMode,
             global::Shotstack.OneOf<double?, global::System.Collections.Generic.IList<global::Shotstack.Tween>>? opacity,
             global::Shotstack.Transformation? transform,
             string? alias)
@@ -301,6 +343,7 @@ namespace Shotstack
             this.Effect = effect;
             this.Filter = filter;
             this.Filters = filters;
+            this.BlendMode = blendMode;
             this.Opacity = opacity;
             this.Transform = transform;
             this.Alias = alias;
