@@ -91,6 +91,20 @@ namespace Shotstack.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Shotstack.NegativeFilter)}");
                 negative = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::Shotstack.VignetteFilter? vignette = default;
+            if (discriminator?.Type == global::Shotstack.FilterDiscriminatorType.Vignette)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Shotstack.VignetteFilter), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Shotstack.VignetteFilter> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Shotstack.VignetteFilter)}");
+                vignette = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::Shotstack.EffectFilter? dusk = default;
+            if (discriminator?.Type == global::Shotstack.FilterDiscriminatorType.Dusk)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Shotstack.EffectFilter), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Shotstack.EffectFilter> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Shotstack.EffectFilter)}");
+                dusk = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
 
             var __value = new global::Shotstack.Filter(
                 discriminator?.Type,
@@ -112,7 +126,11 @@ namespace Shotstack.JsonConverters
 
                 rgbSplit,
 
-                negative
+                negative,
+
+                vignette,
+
+                dusk
                 );
 
             return __value;
@@ -186,6 +204,18 @@ namespace Shotstack.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Shotstack.NegativeFilter), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Shotstack.NegativeFilter?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Shotstack.NegativeFilter).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickNegative(), typeInfo);
+            }
+            else if (value.IsVignette)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Shotstack.VignetteFilter), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Shotstack.VignetteFilter?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Shotstack.VignetteFilter).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickVignette(), typeInfo);
+            }
+            else if (value.IsDusk)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Shotstack.EffectFilter), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Shotstack.EffectFilter?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Shotstack.EffectFilter).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickDusk(), typeInfo);
             }
         }
     }

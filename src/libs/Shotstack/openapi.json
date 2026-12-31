@@ -1634,6 +1634,26 @@
               "$ref": "#/components/schemas/Filter"
             }
           },
+          "blendMode": {
+            "description": "**Beta: this may still change.** How the colors of the Clip mix with the tracks below it. The values are the same as the CSS `mix-blend-mode` property. <ul>\n  <li>`normal` <b>(default)</b> - cover what is below</li>\n  <li>`multiply` - darken, so white disappears</li>\n  <li>`screen` - lighten, so black disappears</li>\n  <li>`overlay` - multiply the dark areas and screen the light areas</li>\n  <li>`darken` - keep the darker color</li>\n  <li>`lighten` - keep the lighter color</li>\n  <li>`color-dodge` - brighten what is below to reflect the Clip</li>\n  <li>`color-burn` - darken what is below to reflect the Clip</li>\n  <li>`hard-light` - like `overlay`, decided by the colors of the Clip</li>\n  <li>`soft-light` - a softer `hard-light`</li>\n  <li>`difference` - subtract the darker color from the lighter one</li>\n  <li>`exclusion` - like `difference` with less contrast</li>\n  <li>`plus-lighter` - add the colors together</li>\n</ul>",
+            "type": "string",
+            "enum": [
+              "normal",
+              "multiply",
+              "screen",
+              "overlay",
+              "darken",
+              "lighten",
+              "color-dodge",
+              "color-burn",
+              "hard-light",
+              "soft-light",
+              "difference",
+              "exclusion",
+              "plus-lighter"
+            ],
+            "example": "multiply"
+          },
           "opacity": {
             "description": "Offset an asset on the horizontal axis (left or right). Use a number or an array of [Tween](./#tocs_tween) objects to create a custom animation.",
             "oneOf": [
@@ -1689,6 +1709,7 @@
             "title": "#/components/schemas/TitleAsset",
             "shape": "#/components/schemas/ShapeAsset",
             "svg": "#/components/schemas/SvgAsset",
+            "adjustment": "#/components/schemas/AdjustmentAsset",
             "text-to-image": "#/components/schemas/TextToImageAsset",
             "image-to-video": "#/components/schemas/ImageToVideoAsset",
             "text-to-speech": "#/components/schemas/TextToSpeechAsset"
@@ -1733,6 +1754,9 @@
           },
           {
             "$ref": "#/components/schemas/SvgAsset"
+          },
+          {
+            "$ref": "#/components/schemas/AdjustmentAsset"
           },
           {
             "$ref": "#/components/schemas/TextToImageAsset"
@@ -2941,6 +2965,25 @@
           "src": "<svg width=\"100\" height=\"100\"><circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#3498db\"/></svg>"
         }
       },
+      "AdjustmentAsset": {
+        "description": "**Beta: this may still change.** The AdjustmentAsset is an empty layer with no media of its own, like an adjustment layer in a video editor. Its picture is everything on the tracks below it, so one filter on the Clip changes the whole scene. The `filters`, `opacity`, `scale`, `offset`, `transform` and `transition` of the Clip work as they do for any other asset. Tracks above it are not affected.",
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "The type of asset - set to `adjustment` for adjustment layers.",
+            "type": "string",
+            "enum": [
+              "adjustment"
+            ],
+            "default": "adjustment",
+            "example": "adjustment"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "type"
+        ]
+      },
       "Transition": {
         "description": "In and out transitions for a clip - i.e. fade in and fade out",
         "properties": {
@@ -3079,6 +3122,18 @@
               "zoom"
             ],
             "type": "string"
+          },
+          "inLength": {
+            "description": "**Beta: this may still change.** How long the transition in takes, in seconds. Replaces the speed set by the transition name, and is limited to the length of the Clip.",
+            "type": "number",
+            "minimum": 0.1,
+            "example": 0.5
+          },
+          "outLength": {
+            "description": "**Beta: this may still change.** How long the transition out takes, in seconds. Replaces the speed set by the transition name, and is limited to the length of the Clip.",
+            "type": "number",
+            "minimum": 0.1,
+            "example": 0.5
           }
         },
         "additionalProperties": false,
@@ -4079,7 +4134,14 @@
             "sharpen": "#/components/schemas/SharpenFilter",
             "pixelate": "#/components/schemas/PixelateFilter",
             "rgbSplit": "#/components/schemas/RgbSplitFilter",
-            "negative": "#/components/schemas/NegativeFilter"
+            "negative": "#/components/schemas/NegativeFilter",
+            "vignette": "#/components/schemas/VignetteFilter",
+            "dusk": "#/components/schemas/EffectFilter",
+            "faded": "#/components/schemas/EffectFilter",
+            "mono": "#/components/schemas/EffectFilter",
+            "noir": "#/components/schemas/EffectFilter",
+            "sepia": "#/components/schemas/EffectFilter",
+            "silver": "#/components/schemas/EffectFilter"
           }
         },
         "oneOf": [
@@ -4112,6 +4174,12 @@
           },
           {
             "$ref": "#/components/schemas/NegativeFilter"
+          },
+          {
+            "$ref": "#/components/schemas/VignetteFilter"
+          },
+          {
+            "$ref": "#/components/schemas/EffectFilter"
           }
         ],
         "additionalProperties": false
@@ -4619,6 +4687,64 @@
             "type": "string",
             "enum": [
               "negative"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "VignetteFilter": {
+        "description": "**Beta: this may still change.** Darkens the clip towards its edges and corners.",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "description": "The filter type - set to `vignette`.",
+            "type": "string",
+            "enum": [
+              "vignette"
+            ]
+          },
+          "value": {
+            "description": "Sets the strength of the vignette. Use a number or an array of [Tween](./#tocs_tween) objects to change it over time.",
+            "oneOf": [
+              {
+                "type": "number",
+                "description": "The vignette strength from 0 to 1. 0 applies no vignette (default). 1 turns the corners black.",
+                "minimum": 0,
+                "maximum": 1,
+                "example": 0.5
+              },
+              {
+                "type": "array",
+                "description": "An array of [Tween](./#tocs_tween) objects that change the vignette strength over time.",
+                "items": {
+                  "$ref": "#/components/schemas/Tween"
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "EffectFilter": {
+        "description": "**Beta: this may still change.** Gives the clip a ready-made look. It has no properties other than `type` and cannot be animated. For a lighter version of a look, use it on a clip with an `adjustment` asset and lower the `opacity` of that clip.",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "description": "The look to apply. <ul>\n  <li>`dusk` - muted color with plum shadows</li>\n  <li>`faded` - washed-out color with deep blacks</li>\n  <li>`mono` - neutral black and white</li>\n  <li>`noir` - black and white with strong contrast</li>\n  <li>`sepia` - warm, brown-toned black and white</li>\n  <li>`silver` - soft black and white with gray in place of black</li>\n</ul>",
+            "type": "string",
+            "enum": [
+              "dusk",
+              "faded",
+              "mono",
+              "noir",
+              "sepia",
+              "silver"
             ]
           }
         },

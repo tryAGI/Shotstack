@@ -166,1007 +166,1035 @@ namespace Shotstack
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.OneOf<double?, global::System.Collections.Generic.IList<global::Shotstack.Tween>>? Type32 { get; set; }
+        public global::Shotstack.ClipBlendMode? Type32 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Transformation? Type33 { get; set; }
+        public global::Shotstack.OneOf<double?, global::System.Collections.Generic.IList<global::Shotstack.Tween>>? Type33 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.VideoAsset? Type34 { get; set; }
+        public global::Shotstack.Transformation? Type34 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ImageAsset? Type35 { get; set; }
+        public global::Shotstack.VideoAsset? Type35 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TextAsset? Type36 { get; set; }
+        public global::Shotstack.ImageAsset? Type36 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextAsset? Type37 { get; set; }
+        public global::Shotstack.TextAsset? Type37 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.AudioAsset? Type38 { get; set; }
+        public global::Shotstack.RichTextAsset? Type38 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.LumaAsset? Type39 { get; set; }
+        public global::Shotstack.AudioAsset? Type39 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.CaptionAsset? Type40 { get; set; }
+        public global::Shotstack.LumaAsset? Type40 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichCaptionAsset? Type41 { get; set; }
+        public global::Shotstack.CaptionAsset? Type41 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.HtmlAsset? Type42 { get; set; }
+        public global::Shotstack.RichCaptionAsset? Type42 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Html5Asset? Type43 { get; set; }
+        public global::Shotstack.HtmlAsset? Type43 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TitleAsset? Type44 { get; set; }
+        public global::Shotstack.Html5Asset? Type44 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ShapeAsset? Type45 { get; set; }
+        public global::Shotstack.TitleAsset? Type45 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.SvgAsset? Type46 { get; set; }
+        public global::Shotstack.ShapeAsset? Type46 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TextToImageAsset? Type47 { get; set; }
+        public global::Shotstack.SvgAsset? Type47 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ImageToVideoAsset? Type48 { get; set; }
+        public global::Shotstack.AdjustmentAsset? Type48 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TextToSpeechAsset? Type49 { get; set; }
+        public global::Shotstack.TextToImageAsset? Type49 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.AssetDiscriminator? Type50 { get; set; }
+        public global::Shotstack.ImageToVideoAsset? Type50 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.AssetDiscriminatorType? Type51 { get; set; }
+        public global::Shotstack.TextToSpeechAsset? Type51 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.VideoAssetType? Type52 { get; set; }
+        public global::Shotstack.AssetDiscriminator? Type52 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public object? Type53 { get; set; }
+        public global::Shotstack.AssetDiscriminatorType? Type53 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.VideoAssetVolumeEffect? Type54 { get; set; }
+        public global::Shotstack.VideoAssetType? Type54 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Mute? Type55 { get; set; }
+        public object? Type55 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Crop? Type56 { get; set; }
+        public global::Shotstack.VideoAssetVolumeEffect? Type56 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ChromaKey? Type57 { get; set; }
+        public global::Shotstack.Mute? Type57 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ImageAssetType? Type58 { get; set; }
+        public global::Shotstack.Crop? Type58 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TextAssetType? Type59 { get; set; }
+        public global::Shotstack.ChromaKey? Type59 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int? Type60 { get; set; }
+        public global::Shotstack.ImageAssetType? Type60 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TextFont? Type61 { get; set; }
+        public global::Shotstack.TextAssetType? Type61 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TextBackground? Type62 { get; set; }
+        public int? Type62 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TextAlignment? Type63 { get; set; }
+        public global::Shotstack.TextFont? Type63 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TextStroke? Type64 { get; set; }
+        public global::Shotstack.TextBackground? Type64 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TextAnimation? Type65 { get; set; }
+        public global::Shotstack.TextAlignment? Type65 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextAssetType? Type66 { get; set; }
+        public global::Shotstack.TextStroke? Type66 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextFont? Type67 { get; set; }
+        public global::Shotstack.TextAnimation? Type67 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextStyle? Type68 { get; set; }
+        public global::Shotstack.RichTextAssetType? Type68 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextStroke? Type69 { get; set; }
+        public global::Shotstack.RichTextFont? Type69 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextShadow? Type70 { get; set; }
+        public global::Shotstack.RichTextStyle? Type70 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextBackground? Type71 { get; set; }
+        public global::Shotstack.RichTextStroke? Type71 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextBorder? Type72 { get; set; }
+        public global::Shotstack.RichTextShadow? Type72 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.OneOf<double?, global::Shotstack.RichTextPadding>? Type73 { get; set; }
+        public global::Shotstack.RichTextBackground? Type73 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextPadding? Type74 { get; set; }
+        public global::Shotstack.RichTextBorder? Type74 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextAlignment? Type75 { get; set; }
+        public global::Shotstack.OneOf<double?, global::Shotstack.RichTextPadding>? Type75 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextAnimation? Type76 { get; set; }
+        public global::Shotstack.RichTextPadding? Type76 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.AudioAssetType? Type77 { get; set; }
+        public global::Shotstack.RichTextAlignment? Type77 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.AudioAssetEffect? Type78 { get; set; }
+        public global::Shotstack.RichTextAnimation? Type78 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Duck? Type79 { get; set; }
+        public global::Shotstack.AudioAssetType? Type79 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ShapeAssetType? Type80 { get; set; }
+        public global::Shotstack.AudioAssetEffect? Type80 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ShapeAssetShape? Type81 { get; set; }
+        public global::Shotstack.Duck? Type81 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ShapeAssetFill? Type82 { get; set; }
+        public global::Shotstack.ShapeAssetType? Type82 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ShapeAssetStroke? Type83 { get; set; }
+        public global::Shotstack.ShapeAssetShape? Type83 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ShapeAssetRectangle? Type84 { get; set; }
+        public global::Shotstack.ShapeAssetFill? Type84 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ShapeAssetCircle? Type85 { get; set; }
+        public global::Shotstack.ShapeAssetStroke? Type85 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ShapeAssetLine? Type86 { get; set; }
+        public global::Shotstack.ShapeAssetRectangle? Type86 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.LumaAssetType? Type87 { get; set; }
+        public global::Shotstack.ShapeAssetCircle? Type87 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.CaptionAssetType? Type88 { get; set; }
+        public global::Shotstack.ShapeAssetLine? Type88 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.CaptionFont? Type89 { get; set; }
+        public global::Shotstack.LumaAssetType? Type89 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.CaptionBackground? Type90 { get; set; }
+        public global::Shotstack.CaptionAssetType? Type90 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.CaptionMargin? Type91 { get; set; }
+        public global::Shotstack.CaptionFont? Type91 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichCaptionAssetType? Type92 { get; set; }
+        public global::Shotstack.CaptionBackground? Type92 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichCaptionFont? Type93 { get; set; }
+        public global::Shotstack.CaptionMargin? Type93 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichCaptionStyle? Type94 { get; set; }
+        public global::Shotstack.RichCaptionAssetType? Type94 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichCaptionActive? Type95 { get; set; }
+        public global::Shotstack.RichCaptionFont? Type95 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichCaptionAnimation? Type96 { get; set; }
+        public global::Shotstack.RichCaptionStyle? Type96 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichCaptionActiveFont? Type97 { get; set; }
+        public global::Shotstack.RichCaptionActive? Type97 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichCaptionActiveFontTextDecoration? Type98 { get; set; }
+        public global::Shotstack.RichCaptionAnimation? Type98 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.OneOf<global::Shotstack.RichTextStroke, global::Shotstack.RichCaptionActiveStroke?>? Type99 { get; set; }
+        public global::Shotstack.RichCaptionActiveFont? Type99 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichCaptionActiveStroke? Type100 { get; set; }
+        public global::Shotstack.RichCaptionActiveFontTextDecoration? Type100 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.OneOf<global::Shotstack.RichTextShadow, global::Shotstack.RichCaptionActiveShadow?>? Type101 { get; set; }
+        public global::Shotstack.OneOf<global::Shotstack.RichTextStroke, global::Shotstack.RichCaptionActiveStroke?>? Type101 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichCaptionActiveShadow? Type102 { get; set; }
+        public global::Shotstack.RichCaptionActiveStroke? Type102 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichCaptionAnimationStyle? Type103 { get; set; }
+        public global::Shotstack.OneOf<global::Shotstack.RichTextShadow, global::Shotstack.RichCaptionActiveShadow?>? Type103 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichCaptionAnimationDirection? Type104 { get; set; }
+        public global::Shotstack.RichCaptionActiveShadow? Type104 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TextToImageAssetType? Type105 { get; set; }
+        public global::Shotstack.RichCaptionAnimationStyle? Type105 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ImageToVideoAssetType? Type106 { get; set; }
+        public global::Shotstack.RichCaptionAnimationDirection? Type106 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ImageToVideoAssetAspectRatio? Type107 { get; set; }
+        public global::Shotstack.TextToImageAssetType? Type107 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TextToSpeechAssetType? Type108 { get; set; }
+        public global::Shotstack.ImageToVideoAssetType? Type108 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TextToSpeechAssetEffect? Type109 { get; set; }
+        public global::Shotstack.ImageToVideoAssetAspectRatio? Type109 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.HtmlAssetType? Type110 { get; set; }
+        public global::Shotstack.TextToSpeechAssetType? Type110 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.HtmlAssetPosition? Type111 { get; set; }
+        public global::Shotstack.TextToSpeechAssetEffect? Type111 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Html5AssetType? Type112 { get; set; }
+        public global::Shotstack.HtmlAssetType? Type112 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TitleAssetType? Type113 { get; set; }
+        public global::Shotstack.HtmlAssetPosition? Type113 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TitleAssetStyle? Type114 { get; set; }
+        public global::Shotstack.Html5AssetType? Type114 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TitleAssetSize? Type115 { get; set; }
+        public global::Shotstack.TitleAssetType? Type115 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TitleAssetPosition? Type116 { get; set; }
+        public global::Shotstack.TitleAssetStyle? Type116 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.SvgAssetType? Type117 { get; set; }
+        public global::Shotstack.TitleAssetSize? Type117 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TransitionIn? Type118 { get; set; }
+        public global::Shotstack.TitleAssetPosition? Type118 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TransitionOut? Type119 { get; set; }
+        public global::Shotstack.SvgAssetType? Type119 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.OneOf<string, global::System.Collections.Generic.IList<string>>? Type120 { get; set; }
+        public global::Shotstack.AdjustmentAssetType? Type120 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<string>? Type121 { get; set; }
+        public global::Shotstack.TransitionIn? Type121 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.MuteSound? Type122 { get; set; }
+        public global::Shotstack.TransitionOut? Type122 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RotateTransformation? Type123 { get; set; }
+        public global::Shotstack.OneOf<string, global::System.Collections.Generic.IList<string>>? Type123 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.SkewTransformation? Type124 { get; set; }
+        public global::System.Collections.Generic.IList<string>? Type124 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.FlipTransformation? Type125 { get; set; }
+        public global::Shotstack.MuteSound? Type125 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TextAlignmentHorizontal? Type126 { get; set; }
+        public global::Shotstack.RotateTransformation? Type126 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TextAlignmentVertical? Type127 { get; set; }
+        public global::Shotstack.SkewTransformation? Type127 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextFontStyle? Type128 { get; set; }
+        public global::Shotstack.FlipTransformation? Type128 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextStyleTextTransform? Type129 { get; set; }
+        public global::Shotstack.TextAlignmentHorizontal? Type129 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextStyleTextDecoration? Type130 { get; set; }
+        public global::Shotstack.TextAlignmentVertical? Type130 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextGradient? Type131 { get; set; }
+        public global::Shotstack.RichTextFontStyle? Type131 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextGradientType? Type132 { get; set; }
+        public global::Shotstack.RichTextStyleTextTransform? Type132 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Shotstack.RichTextGradientStop>? Type133 { get; set; }
+        public global::Shotstack.RichTextStyleTextDecoration? Type133 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextGradientStop? Type134 { get; set; }
+        public global::Shotstack.RichTextGradient? Type134 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextAlignmentHorizontal? Type135 { get; set; }
+        public global::Shotstack.RichTextGradientType? Type135 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextAlignmentVertical? Type136 { get; set; }
+        public global::System.Collections.Generic.IList<global::Shotstack.RichTextGradientStop>? Type136 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextAnimationPreset? Type137 { get; set; }
+        public global::Shotstack.RichTextGradientStop? Type137 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextAnimationStyle? Type138 { get; set; }
+        public global::Shotstack.RichTextAlignmentHorizontal? Type138 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichTextAnimationDirection? Type139 { get; set; }
+        public global::Shotstack.RichTextAlignmentVertical? Type139 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TweenInterpolation? Type140 { get; set; }
+        public global::Shotstack.RichTextAnimationPreset? Type140 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TweenEasing? Type141 { get; set; }
+        public global::Shotstack.RichTextAnimationStyle? Type141 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.BrightnessFilter? Type142 { get; set; }
+        public global::Shotstack.RichTextAnimationDirection? Type142 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ContrastFilter? Type143 { get; set; }
+        public global::Shotstack.TweenInterpolation? Type143 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.SaturationFilter? Type144 { get; set; }
+        public global::Shotstack.TweenEasing? Type144 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.HueFilter? Type145 { get; set; }
+        public global::Shotstack.BrightnessFilter? Type145 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GradeFilter? Type146 { get; set; }
+        public global::Shotstack.ContrastFilter? Type146 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.BlurFilter? Type147 { get; set; }
+        public global::Shotstack.SaturationFilter? Type147 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.SharpenFilter? Type148 { get; set; }
+        public global::Shotstack.HueFilter? Type148 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.PixelateFilter? Type149 { get; set; }
+        public global::Shotstack.GradeFilter? Type149 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RgbSplitFilter? Type150 { get; set; }
+        public global::Shotstack.BlurFilter? Type150 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.NegativeFilter? Type151 { get; set; }
+        public global::Shotstack.SharpenFilter? Type151 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.FilterDiscriminator? Type152 { get; set; }
+        public global::Shotstack.PixelateFilter? Type152 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.FilterDiscriminatorType? Type153 { get; set; }
+        public global::Shotstack.RgbSplitFilter? Type153 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.BrightnessFilterType? Type154 { get; set; }
+        public global::Shotstack.NegativeFilter? Type154 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ContrastFilterType? Type155 { get; set; }
+        public global::Shotstack.VignetteFilter? Type155 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.SaturationFilterType? Type156 { get; set; }
+        public global::Shotstack.EffectFilter? Type156 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.HueFilterType? Type157 { get; set; }
+        public global::Shotstack.FilterDiscriminator? Type157 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GradeFilterType? Type158 { get; set; }
+        public global::Shotstack.FilterDiscriminatorType? Type158 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.BlurFilterType? Type159 { get; set; }
+        public global::Shotstack.BrightnessFilterType? Type159 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.SharpenFilterType? Type160 { get; set; }
+        public global::Shotstack.ContrastFilterType? Type160 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.PixelateFilterType? Type161 { get; set; }
+        public global::Shotstack.SaturationFilterType? Type161 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RgbSplitFilterType? Type162 { get; set; }
+        public global::Shotstack.HueFilterType? Type162 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.NegativeFilterType? Type163 { get; set; }
+        public global::Shotstack.GradeFilterType? Type163 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.OutputFormat? Type164 { get; set; }
+        public global::Shotstack.BlurFilterType? Type164 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.OutputResolution? Type165 { get; set; }
+        public global::Shotstack.SharpenFilterType? Type165 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.OutputAspectRatio? Type166 { get; set; }
+        public global::Shotstack.PixelateFilterType? Type166 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Size? Type167 { get; set; }
+        public global::Shotstack.RgbSplitFilterType? Type167 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.OutputScaleTo? Type168 { get; set; }
+        public global::Shotstack.NegativeFilterType? Type168 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.OutputQuality? Type169 { get; set; }
+        public global::Shotstack.VignetteFilterType? Type169 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Range? Type170 { get; set; }
+        public global::Shotstack.EffectFilterType? Type170 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Poster? Type171 { get; set; }
+        public global::Shotstack.OutputFormat? Type171 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Thumbnail? Type172 { get; set; }
+        public global::Shotstack.OutputResolution? Type172 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Shotstack.Destinations>? Type173 { get; set; }
+        public global::Shotstack.OutputAspectRatio? Type173 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Destinations? Type174 { get; set; }
+        public global::Shotstack.Size? Type174 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ShotstackDestination? Type175 { get; set; }
+        public global::Shotstack.OutputScaleTo? Type175 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.MuxDestination? Type176 { get; set; }
+        public global::Shotstack.OutputQuality? Type176 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.S3Destination? Type177 { get; set; }
+        public global::Shotstack.Range? Type177 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GoogleCloudStorageDestination? Type178 { get; set; }
+        public global::Shotstack.Poster? Type178 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GoogleDriveDestination? Type179 { get; set; }
+        public global::Shotstack.Thumbnail? Type179 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.VimeoDestination? Type180 { get; set; }
+        public global::System.Collections.Generic.IList<global::Shotstack.Destinations>? Type180 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TiktokDestination? Type181 { get; set; }
+        public global::Shotstack.Destinations? Type181 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.YoutubeDestination? Type182 { get; set; }
+        public global::Shotstack.ShotstackDestination? Type182 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.AkamaiNetStorageDestination? Type183 { get; set; }
+        public global::Shotstack.MuxDestination? Type183 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.AzureBlobStorageDestination? Type184 { get; set; }
+        public global::Shotstack.S3Destination? Type184 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.DestinationsDiscriminator? Type185 { get; set; }
+        public global::Shotstack.GoogleCloudStorageDestination? Type185 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.MuxDestinationOptions? Type186 { get; set; }
+        public global::Shotstack.GoogleDriveDestination? Type186 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Shotstack.MuxDestinationOptionsPlaybackPolicyItem>? Type187 { get; set; }
+        public global::Shotstack.VimeoDestination? Type187 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.MuxDestinationOptionsPlaybackPolicyItem? Type188 { get; set; }
+        public global::Shotstack.TiktokDestination? Type188 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.S3DestinationOptions? Type189 { get; set; }
+        public global::Shotstack.YoutubeDestination? Type189 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GoogleCloudStorageDestinationOptions? Type190 { get; set; }
+        public global::Shotstack.AkamaiNetStorageDestination? Type190 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GoogleDriveDestinationOptions? Type191 { get; set; }
+        public global::Shotstack.AzureBlobStorageDestination? Type191 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.VimeoDestinationOptions? Type192 { get; set; }
+        public global::Shotstack.DestinationsDiscriminator? Type192 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.VimeoDestinationPrivacyOptions? Type193 { get; set; }
+        public global::Shotstack.MuxDestinationOptions? Type193 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.VimeoDestinationPrivacyOptionsView? Type194 { get; set; }
+        public global::System.Collections.Generic.IList<global::Shotstack.MuxDestinationOptionsPlaybackPolicyItem>? Type194 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.VimeoDestinationPrivacyOptionsEmbed? Type195 { get; set; }
+        public global::Shotstack.MuxDestinationOptionsPlaybackPolicyItem? Type195 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.VimeoDestinationPrivacyOptionsComments? Type196 { get; set; }
+        public global::Shotstack.S3DestinationOptions? Type196 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.YoutubeDestinationOptions? Type197 { get; set; }
+        public global::Shotstack.GoogleCloudStorageDestinationOptions? Type197 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.YoutubeDestinationOptionsPrivacy? Type198 { get; set; }
+        public global::Shotstack.GoogleDriveDestinationOptions? Type198 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Template? Type199 { get; set; }
+        public global::Shotstack.VimeoDestinationOptions? Type199 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TemplateRender? Type200 { get; set; }
+        public global::Shotstack.VimeoDestinationPrivacyOptions? Type200 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Source? Type201 { get; set; }
+        public global::Shotstack.VimeoDestinationPrivacyOptionsView? Type201 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Outputs? Type202 { get; set; }
+        public global::Shotstack.VimeoDestinationPrivacyOptionsEmbed? Type202 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Shotstack.Rendition>? Type203 { get; set; }
+        public global::Shotstack.VimeoDestinationPrivacyOptionsComments? Type203 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Rendition? Type204 { get; set; }
+        public global::Shotstack.YoutubeDestinationOptions? Type204 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Transcription? Type205 { get; set; }
+        public global::Shotstack.YoutubeDestinationOptionsPrivacy? Type205 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RenditionFormat? Type206 { get; set; }
+        public global::Shotstack.Template? Type206 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RenditionFit? Type207 { get; set; }
+        public global::Shotstack.TemplateRender? Type207 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RenditionResolution? Type208 { get; set; }
+        public global::Shotstack.Source? Type208 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Speed? Type209 { get; set; }
+        public global::Shotstack.Outputs? Type209 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Enhancements? Type210 { get; set; }
+        public global::System.Collections.Generic.IList<global::Shotstack.Rendition>? Type210 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TranscriptionFormat? Type211 { get; set; }
+        public global::Shotstack.Rendition? Type211 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.AudioEnhancement? Type212 { get; set; }
+        public global::Shotstack.Transcription? Type212 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.DolbyEnhancement? Type213 { get; set; }
+        public global::Shotstack.RenditionFormat? Type213 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.AudioEnhancementDiscriminator? Type214 { get; set; }
+        public global::Shotstack.RenditionFit? Type214 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.DolbyEnhancementOptions? Type215 { get; set; }
+        public global::Shotstack.RenditionResolution? Type215 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.DolbyEnhancementOptionsPreset? Type216 { get; set; }
+        public global::Shotstack.Speed? Type216 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.Transfer? Type217 { get; set; }
+        public global::Shotstack.Enhancements? Type217 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GenerationAsset? Type218 { get; set; }
+        public global::Shotstack.TranscriptionFormat? Type218 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GenerationAssetType? Type219 { get; set; }
+        public global::Shotstack.AudioEnhancement? Type219 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GenerationModel? Type220 { get; set; }
+        public global::Shotstack.DolbyEnhancement? Type220 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GenerationModelType? Type221 { get; set; }
+        public global::Shotstack.AudioEnhancementDiscriminator? Type221 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GenerationModelUnavailableReason? Type222 { get; set; }
+        public global::Shotstack.DolbyEnhancementOptions? Type222 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GenerationRequest? Type223 { get; set; }
+        public global::Shotstack.DolbyEnhancementOptionsPreset? Type223 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GenerationQuote? Type224 { get; set; }
+        public global::Shotstack.Transfer? Type224 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GenerationModelListResponse? Type225 { get; set; }
+        public global::Shotstack.GenerationAsset? Type225 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Shotstack.GenerationModel>? Type226 { get; set; }
+        public global::Shotstack.GenerationAssetType? Type226 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GenerationResponse? Type227 { get; set; }
+        public global::Shotstack.GenerationModel? Type227 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GenerationResponseStatus? Type228 { get; set; }
+        public global::Shotstack.GenerationModelType? Type228 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GenerationErrorResponse? Type229 { get; set; }
+        public global::Shotstack.GenerationModelUnavailableReason? Type229 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GenerationModelErrorResponse? Type230 { get; set; }
+        public global::Shotstack.GenerationRequest? Type230 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GenerationModelErrorResponseError? Type231 { get; set; }
+        public global::Shotstack.GenerationQuote? Type231 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.GenerationModelErrorResponseErrorName? Type232 { get; set; }
+        public global::Shotstack.GenerationModelListResponse? Type232 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.QueuedResponse? Type233 { get; set; }
+        public global::System.Collections.Generic.IList<global::Shotstack.GenerationModel>? Type233 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.QueuedResponseData? Type234 { get; set; }
+        public global::Shotstack.GenerationResponse? Type234 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RenderResponse? Type235 { get; set; }
+        public global::Shotstack.GenerationResponseStatus? Type235 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RenderResponseData? Type236 { get; set; }
+        public global::Shotstack.GenerationErrorResponse? Type236 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RenderResponseDataStatus? Type237 { get; set; }
+        public global::Shotstack.GenerationModelErrorResponse? Type237 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TemplateResponse? Type238 { get; set; }
+        public global::Shotstack.GenerationModelErrorResponseError? Type238 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TemplateResponseData? Type239 { get; set; }
+        public global::Shotstack.GenerationModelErrorResponseErrorName? Type239 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TemplateDataResponse? Type240 { get; set; }
+        public global::Shotstack.QueuedResponse? Type240 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TemplateDataResponseData? Type241 { get; set; }
+        public global::Shotstack.QueuedResponseData? Type241 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TemplateListResponse? Type242 { get; set; }
+        public global::Shotstack.RenderResponse? Type242 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TemplateListResponseData? Type243 { get; set; }
+        public global::Shotstack.RenderResponseData? Type243 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Shotstack.TemplateListResponseItem>? Type244 { get; set; }
+        public global::Shotstack.RenderResponseDataStatus? Type244 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TemplateListResponseItem? Type245 { get; set; }
+        public global::Shotstack.TemplateResponse? Type245 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.ProbeResponse? Type246 { get; set; }
+        public global::Shotstack.TemplateResponseData? Type246 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.AssetResponse? Type247 { get; set; }
+        public global::Shotstack.TemplateDataResponse? Type247 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.AssetResponseData? Type248 { get; set; }
+        public global::Shotstack.TemplateDataResponseData? Type248 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.AssetRenderResponse? Type249 { get; set; }
+        public global::Shotstack.TemplateListResponse? Type249 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Shotstack.AssetResponseData>? Type250 { get; set; }
+        public global::Shotstack.TemplateListResponseData? Type250 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.AssetResponseAttributes? Type251 { get; set; }
+        public global::System.Collections.Generic.IList<global::Shotstack.TemplateListResponseItem>? Type251 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.AssetResponseAttributesStatus? Type252 { get; set; }
+        public global::Shotstack.TemplateListResponseItem? Type252 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TransferResponse? Type253 { get; set; }
+        public global::Shotstack.ProbeResponse? Type253 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TransferResponseData? Type254 { get; set; }
+        public global::Shotstack.AssetResponse? Type254 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TransferResponseAttributes? Type255 { get; set; }
+        public global::Shotstack.AssetResponseData? Type255 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TransferResponseAttributesStatus? Type256 { get; set; }
+        public global::Shotstack.AssetRenderResponse? Type256 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.QueuedSourceResponse? Type257 { get; set; }
+        public global::System.Collections.Generic.IList<global::Shotstack.AssetResponseData>? Type257 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.QueuedSourceResponseData? Type258 { get; set; }
+        public global::Shotstack.AssetResponseAttributes? Type258 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.SourceListResponse? Type259 { get; set; }
+        public global::Shotstack.AssetResponseAttributesStatus? Type259 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Shotstack.SourceResponseData>? Type260 { get; set; }
+        public global::Shotstack.TransferResponse? Type260 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.SourceResponseData? Type261 { get; set; }
+        public global::Shotstack.TransferResponseData? Type261 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.SourceResponse? Type262 { get; set; }
+        public global::Shotstack.TransferResponseAttributes? Type262 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.SourceResponseAttributes? Type263 { get; set; }
+        public global::Shotstack.TransferResponseAttributesStatus? Type263 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.SourceResponseAttributesStatus? Type264 { get; set; }
+        public global::Shotstack.QueuedSourceResponse? Type264 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.OutputsResponse? Type265 { get; set; }
+        public global::Shotstack.QueuedSourceResponseData? Type265 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Shotstack.RenditionResponseAttributes>? Type266 { get; set; }
+        public global::Shotstack.SourceListResponse? Type266 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RenditionResponseAttributes? Type267 { get; set; }
+        public global::System.Collections.Generic.IList<global::Shotstack.SourceResponseData>? Type267 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RenditionResponseAttributesStatus? Type268 { get; set; }
+        public global::Shotstack.SourceResponseData? Type268 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.UploadResponse? Type269 { get; set; }
+        public global::Shotstack.SourceResponse? Type269 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.UploadResponseData? Type270 { get; set; }
+        public global::Shotstack.SourceResponseAttributes? Type270 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.UploadResponseAttributes? Type271 { get; set; }
+        public global::Shotstack.SourceResponseAttributesStatus? Type271 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.IngestErrorResponse? Type272 { get; set; }
+        public global::Shotstack.OutputsResponse? Type272 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Shotstack.IngestErrorResponseData>? Type273 { get; set; }
+        public global::System.Collections.Generic.IList<global::Shotstack.RenditionResponseAttributes>? Type273 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.IngestErrorResponseData? Type274 { get; set; }
+        public global::Shotstack.RenditionResponseAttributes? Type274 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TextAnimationPreset? Type275 { get; set; }
+        public global::Shotstack.RenditionResponseAttributesStatus? Type275 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichCaptionFontStyle? Type276 { get; set; }
+        public global::Shotstack.UploadResponse? Type276 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichCaptionStyleTextTransform? Type277 { get; set; }
+        public global::Shotstack.UploadResponseData? Type277 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.RichCaptionStyleTextDecoration? Type278 { get; set; }
+        public global::Shotstack.UploadResponseAttributes? Type278 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TiktokDestinationOptions? Type279 { get; set; }
+        public global::Shotstack.IngestErrorResponse? Type279 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.TiktokDestinationOptionsPrivacyLevel? Type280 { get; set; }
+        public global::System.Collections.Generic.IList<global::Shotstack.IngestErrorResponseData>? Type280 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.AkamaiNetStorageDestinationOptions? Type281 { get; set; }
+        public global::Shotstack.IngestErrorResponseData? Type281 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Shotstack.AzureBlobStorageDestinationOptions? Type282 { get; set; }
+        public global::Shotstack.TextAnimationPreset? Type282 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Shotstack.RichCaptionFontStyle? Type283 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Shotstack.RichCaptionStyleTextTransform? Type284 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Shotstack.RichCaptionStyleTextDecoration? Type285 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Shotstack.TiktokDestinationOptions? Type286 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Shotstack.TiktokDestinationOptionsPrivacyLevel? Type287 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Shotstack.AkamaiNetStorageDestinationOptions? Type288 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Shotstack.AzureBlobStorageDestinationOptions? Type289 { get; set; }
 
         /// <summary>
         ///

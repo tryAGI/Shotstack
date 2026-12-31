@@ -71,6 +71,22 @@ namespace Shotstack
         public global::Shotstack.TransitionOut? Out { get; set; }
 
         /// <summary>
+        /// **Beta: this may still change.** How long the transition in takes, in seconds. Replaces the speed set by the transition name, and is limited to the length of the Clip.<br/>
+        /// Example: 0.5F
+        /// </summary>
+        /// <example>0.5F</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("inLength")]
+        public double? InLength { get; set; }
+
+        /// <summary>
+        /// **Beta: this may still change.** How long the transition out takes, in seconds. Replaces the speed set by the transition name, and is limited to the length of the Clip.<br/>
+        /// Example: 0.5F
+        /// </summary>
+        /// <example>0.5F</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("outLength")]
+        public double? OutLength { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -133,15 +149,27 @@ namespace Shotstack
         ///   &lt;/ul&gt;<br/>
         /// The transition speed can also be controlled by appending `Fast` or `Slow` to any transition except `zoom`, e.g. `fadeFast` or `carouselLeftSlow`.
         /// </param>
+        /// <param name="inLength">
+        /// **Beta: this may still change.** How long the transition in takes, in seconds. Replaces the speed set by the transition name, and is limited to the length of the Clip.<br/>
+        /// Example: 0.5F
+        /// </param>
+        /// <param name="outLength">
+        /// **Beta: this may still change.** How long the transition out takes, in seconds. Replaces the speed set by the transition name, and is limited to the length of the Clip.<br/>
+        /// Example: 0.5F
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public Transition(
             global::Shotstack.TransitionIn? @in,
-            global::Shotstack.TransitionOut? @out)
+            global::Shotstack.TransitionOut? @out,
+            double? inLength,
+            double? outLength)
         {
             this.In = @in;
             this.Out = @out;
+            this.InLength = inLength;
+            this.OutLength = outLength;
         }
 
         /// <summary>

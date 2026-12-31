@@ -383,6 +383,80 @@ namespace Shotstack
         public global::Shotstack.NegativeFilter PickNegative() => Negative is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Negative' but the value was {ToString()}.");
+
+        /// <summary>
+        /// **Beta: this may still change.** Darkens the clip towards its edges and corners.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Shotstack.VignetteFilter? Vignette { get; init; }
+#else
+        public global::Shotstack.VignetteFilter? Vignette { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Vignette))]
+#endif
+        public bool IsVignette => Vignette != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickVignette(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Shotstack.VignetteFilter? value)
+        {
+            value = Vignette;
+            return IsVignette;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Shotstack.VignetteFilter PickVignette() => Vignette is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Vignette' but the value was {ToString()}.");
+
+        /// <summary>
+        /// **Beta: this may still change.** Gives the clip a ready-made look. It has no properties other than `type` and cannot be animated. For a lighter version of a look, use it on a clip with an `adjustment` asset and lower the `opacity` of that clip.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Shotstack.EffectFilter? Dusk { get; init; }
+#else
+        public global::Shotstack.EffectFilter? Dusk { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Dusk))]
+#endif
+        public bool IsDusk => Dusk != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickDusk(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Shotstack.EffectFilter? value)
+        {
+            value = Dusk;
+            return IsDusk;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Shotstack.EffectFilter PickDusk() => Dusk is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Dusk' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -616,6 +690,52 @@ namespace Shotstack
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator Filter(global::Shotstack.VignetteFilter value) => new Filter((global::Shotstack.VignetteFilter?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Shotstack.VignetteFilter?(Filter @this) => @this.Vignette;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Filter(global::Shotstack.VignetteFilter? value)
+        {
+            Vignette = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Filter FromVignette(global::Shotstack.VignetteFilter? value) => new Filter(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator Filter(global::Shotstack.EffectFilter value) => new Filter((global::Shotstack.EffectFilter?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Shotstack.EffectFilter?(Filter @this) => @this.Dusk;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Filter(global::Shotstack.EffectFilter? value)
+        {
+            Dusk = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Filter FromDusk(global::Shotstack.EffectFilter? value) => new Filter(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public Filter(
             global::Shotstack.FilterDiscriminatorType? type,
             global::Shotstack.BrightnessFilter? brightness,
@@ -627,7 +747,9 @@ namespace Shotstack
             global::Shotstack.SharpenFilter? sharpen,
             global::Shotstack.PixelateFilter? pixelate,
             global::Shotstack.RgbSplitFilter? rgbSplit,
-            global::Shotstack.NegativeFilter? negative
+            global::Shotstack.NegativeFilter? negative,
+            global::Shotstack.VignetteFilter? vignette,
+            global::Shotstack.EffectFilter? dusk
             )
         {
             Type = type;
@@ -642,12 +764,16 @@ namespace Shotstack
             Pixelate = pixelate;
             RgbSplit = rgbSplit;
             Negative = negative;
+            Vignette = vignette;
+            Dusk = dusk;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            Dusk as object ??
+            Vignette as object ??
             Negative as object ??
             RgbSplit as object ??
             Pixelate as object ??
@@ -673,7 +799,9 @@ namespace Shotstack
             Sharpen?.ToString() ??
             Pixelate?.ToString() ??
             RgbSplit?.ToString() ??
-            Negative?.ToString()
+            Negative?.ToString() ??
+            Vignette?.ToString() ??
+            Dusk?.ToString()
             ;
 
         /// <summary>
@@ -681,7 +809,7 @@ namespace Shotstack
         /// </summary>
         public bool Validate()
         {
-            return IsBrightness && !IsContrast && !IsSaturation && !IsHue && !IsGrade && !IsBlur && !IsSharpen && !IsPixelate && !IsRgbSplit && !IsNegative || !IsBrightness && IsContrast && !IsSaturation && !IsHue && !IsGrade && !IsBlur && !IsSharpen && !IsPixelate && !IsRgbSplit && !IsNegative || !IsBrightness && !IsContrast && IsSaturation && !IsHue && !IsGrade && !IsBlur && !IsSharpen && !IsPixelate && !IsRgbSplit && !IsNegative || !IsBrightness && !IsContrast && !IsSaturation && IsHue && !IsGrade && !IsBlur && !IsSharpen && !IsPixelate && !IsRgbSplit && !IsNegative || !IsBrightness && !IsContrast && !IsSaturation && !IsHue && IsGrade && !IsBlur && !IsSharpen && !IsPixelate && !IsRgbSplit && !IsNegative || !IsBrightness && !IsContrast && !IsSaturation && !IsHue && !IsGrade && IsBlur && !IsSharpen && !IsPixelate && !IsRgbSplit && !IsNegative || !IsBrightness && !IsContrast && !IsSaturation && !IsHue && !IsGrade && !IsBlur && IsSharpen && !IsPixelate && !IsRgbSplit && !IsNegative || !IsBrightness && !IsContrast && !IsSaturation && !IsHue && !IsGrade && !IsBlur && !IsSharpen && IsPixelate && !IsRgbSplit && !IsNegative || !IsBrightness && !IsContrast && !IsSaturation && !IsHue && !IsGrade && !IsBlur && !IsSharpen && !IsPixelate && IsRgbSplit && !IsNegative || !IsBrightness && !IsContrast && !IsSaturation && !IsHue && !IsGrade && !IsBlur && !IsSharpen && !IsPixelate && !IsRgbSplit && IsNegative;
+            return IsBrightness && !IsContrast && !IsSaturation && !IsHue && !IsGrade && !IsBlur && !IsSharpen && !IsPixelate && !IsRgbSplit && !IsNegative && !IsVignette && !IsDusk || !IsBrightness && IsContrast && !IsSaturation && !IsHue && !IsGrade && !IsBlur && !IsSharpen && !IsPixelate && !IsRgbSplit && !IsNegative && !IsVignette && !IsDusk || !IsBrightness && !IsContrast && IsSaturation && !IsHue && !IsGrade && !IsBlur && !IsSharpen && !IsPixelate && !IsRgbSplit && !IsNegative && !IsVignette && !IsDusk || !IsBrightness && !IsContrast && !IsSaturation && IsHue && !IsGrade && !IsBlur && !IsSharpen && !IsPixelate && !IsRgbSplit && !IsNegative && !IsVignette && !IsDusk || !IsBrightness && !IsContrast && !IsSaturation && !IsHue && IsGrade && !IsBlur && !IsSharpen && !IsPixelate && !IsRgbSplit && !IsNegative && !IsVignette && !IsDusk || !IsBrightness && !IsContrast && !IsSaturation && !IsHue && !IsGrade && IsBlur && !IsSharpen && !IsPixelate && !IsRgbSplit && !IsNegative && !IsVignette && !IsDusk || !IsBrightness && !IsContrast && !IsSaturation && !IsHue && !IsGrade && !IsBlur && IsSharpen && !IsPixelate && !IsRgbSplit && !IsNegative && !IsVignette && !IsDusk || !IsBrightness && !IsContrast && !IsSaturation && !IsHue && !IsGrade && !IsBlur && !IsSharpen && IsPixelate && !IsRgbSplit && !IsNegative && !IsVignette && !IsDusk || !IsBrightness && !IsContrast && !IsSaturation && !IsHue && !IsGrade && !IsBlur && !IsSharpen && !IsPixelate && IsRgbSplit && !IsNegative && !IsVignette && !IsDusk || !IsBrightness && !IsContrast && !IsSaturation && !IsHue && !IsGrade && !IsBlur && !IsSharpen && !IsPixelate && !IsRgbSplit && IsNegative && !IsVignette && !IsDusk || !IsBrightness && !IsContrast && !IsSaturation && !IsHue && !IsGrade && !IsBlur && !IsSharpen && !IsPixelate && !IsRgbSplit && !IsNegative && IsVignette && !IsDusk || !IsBrightness && !IsContrast && !IsSaturation && !IsHue && !IsGrade && !IsBlur && !IsSharpen && !IsPixelate && !IsRgbSplit && !IsNegative && !IsVignette && IsDusk;
         }
 
         /// <summary>
@@ -698,6 +826,8 @@ namespace Shotstack
             global::System.Func<global::Shotstack.PixelateFilter, TResult>? pixelate = null,
             global::System.Func<global::Shotstack.RgbSplitFilter, TResult>? rgbSplit = null,
             global::System.Func<global::Shotstack.NegativeFilter, TResult>? negative = null,
+            global::System.Func<global::Shotstack.VignetteFilter, TResult>? vignette = null,
+            global::System.Func<global::Shotstack.EffectFilter, TResult>? dusk = null,
             bool validate = true)
         {
             if (validate)
@@ -745,6 +875,14 @@ namespace Shotstack
             {
                 return negative(__value9);
             }
+            else if (Vignette is { } __value10 && vignette != null)
+            {
+                return vignette(__value10);
+            }
+            else if (Dusk is { } __value11 && dusk != null)
+            {
+                return dusk(__value11);
+            }
 
             return default(TResult);
         }
@@ -772,6 +910,10 @@ namespace Shotstack
             global::System.Action<global::Shotstack.RgbSplitFilter>? rgbSplit = null,
 
             global::System.Action<global::Shotstack.NegativeFilter>? negative = null,
+
+            global::System.Action<global::Shotstack.VignetteFilter>? vignette = null,
+
+            global::System.Action<global::Shotstack.EffectFilter>? dusk = null,
             bool validate = true)
         {
             if (validate)
@@ -818,6 +960,14 @@ namespace Shotstack
             else if (Negative is { } __value9)
             {
                 negative?.Invoke(__value9);
+            }
+            else if (Vignette is { } __value10)
+            {
+                vignette?.Invoke(__value10);
+            }
+            else if (Dusk is { } __value11)
+            {
+                dusk?.Invoke(__value11);
             }
         }
 
@@ -835,6 +985,8 @@ namespace Shotstack
             global::System.Action<global::Shotstack.PixelateFilter>? pixelate = null,
             global::System.Action<global::Shotstack.RgbSplitFilter>? rgbSplit = null,
             global::System.Action<global::Shotstack.NegativeFilter>? negative = null,
+            global::System.Action<global::Shotstack.VignetteFilter>? vignette = null,
+            global::System.Action<global::Shotstack.EffectFilter>? dusk = null,
             bool validate = true)
         {
             if (validate)
@@ -881,6 +1033,14 @@ namespace Shotstack
             else if (Negative is { } __value9)
             {
                 negative?.Invoke(__value9);
+            }
+            else if (Vignette is { } __value10)
+            {
+                vignette?.Invoke(__value10);
+            }
+            else if (Dusk is { } __value11)
+            {
+                dusk?.Invoke(__value11);
             }
         }
 
@@ -911,6 +1071,10 @@ namespace Shotstack
                 typeof(global::Shotstack.RgbSplitFilter),
                 Negative,
                 typeof(global::Shotstack.NegativeFilter),
+                Vignette,
+                typeof(global::Shotstack.VignetteFilter),
+                Dusk,
+                typeof(global::Shotstack.EffectFilter),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -936,7 +1100,9 @@ namespace Shotstack
                 global::System.Collections.Generic.EqualityComparer<global::Shotstack.SharpenFilter?>.Default.Equals(Sharpen, other.Sharpen) &&
                 global::System.Collections.Generic.EqualityComparer<global::Shotstack.PixelateFilter?>.Default.Equals(Pixelate, other.Pixelate) &&
                 global::System.Collections.Generic.EqualityComparer<global::Shotstack.RgbSplitFilter?>.Default.Equals(RgbSplit, other.RgbSplit) &&
-                global::System.Collections.Generic.EqualityComparer<global::Shotstack.NegativeFilter?>.Default.Equals(Negative, other.Negative)
+                global::System.Collections.Generic.EqualityComparer<global::Shotstack.NegativeFilter?>.Default.Equals(Negative, other.Negative) &&
+                global::System.Collections.Generic.EqualityComparer<global::Shotstack.VignetteFilter?>.Default.Equals(Vignette, other.Vignette) &&
+                global::System.Collections.Generic.EqualityComparer<global::Shotstack.EffectFilter?>.Default.Equals(Dusk, other.Dusk)
                 ;
         }
 

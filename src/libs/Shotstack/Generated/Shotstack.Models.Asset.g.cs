@@ -558,6 +558,43 @@ namespace Shotstack
             : throw new global::System.InvalidOperationException($"Expected union variant 'Svg' but the value was {ToString()}.");
 
         /// <summary>
+        /// **Beta: this may still change.** The AdjustmentAsset is an empty layer with no media of its own, like an adjustment layer in a video editor. Its picture is everything on the tracks below it, so one filter on the Clip changes the whole scene. The `filters`, `opacity`, `scale`, `offset`, `transform` and `transition` of the Clip work as they do for any other asset. Tracks above it are not affected.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Shotstack.AdjustmentAsset? Adjustment { get; init; }
+#else
+        public global::Shotstack.AdjustmentAsset? Adjustment { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Adjustment))]
+#endif
+        public bool IsAdjustment => Adjustment != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickAdjustment(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Shotstack.AdjustmentAsset? value)
+        {
+            value = Adjustment;
+            return IsAdjustment;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Shotstack.AdjustmentAsset PickAdjustment() => Adjustment is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Adjustment' but the value was {ToString()}.");
+
+        /// <summary>
         /// **Notice: TextToImageAsset is deprecated. Use [ImageAsset](#tocs_imageasset)<br/>
         /// with `prompt` instead.** This type continues to function and is internally<br/>
         /// rewritten to ImageAsset; no behaviour change for existing integrations.<br/>
@@ -983,6 +1020,29 @@ namespace Shotstack
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator Asset(global::Shotstack.AdjustmentAsset value) => new Asset((global::Shotstack.AdjustmentAsset?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Shotstack.AdjustmentAsset?(Asset @this) => @this.Adjustment;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Asset(global::Shotstack.AdjustmentAsset? value)
+        {
+            Adjustment = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Asset FromAdjustment(global::Shotstack.AdjustmentAsset? value) => new Asset(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator Asset(global::Shotstack.TextToImageAsset value) => new Asset((global::Shotstack.TextToImageAsset?)value);
 
         /// <summary>
@@ -1067,6 +1127,7 @@ namespace Shotstack
             global::Shotstack.TitleAsset? title,
             global::Shotstack.ShapeAsset? shape,
             global::Shotstack.SvgAsset? svg,
+            global::Shotstack.AdjustmentAsset? adjustment,
             global::Shotstack.TextToImageAsset? textToImage,
             global::Shotstack.ImageToVideoAsset? imageToVideo,
             global::Shotstack.TextToSpeechAsset? textToSpeech
@@ -1087,6 +1148,7 @@ namespace Shotstack
             Title = title;
             Shape = shape;
             Svg = svg;
+            Adjustment = adjustment;
             TextToImage = textToImage;
             ImageToVideo = imageToVideo;
             TextToSpeech = textToSpeech;
@@ -1099,6 +1161,7 @@ namespace Shotstack
             TextToSpeech as object ??
             ImageToVideo as object ??
             TextToImage as object ??
+            Adjustment as object ??
             Svg as object ??
             Shape as object ??
             Title as object ??
@@ -1131,6 +1194,7 @@ namespace Shotstack
             Title?.ToString() ??
             Shape?.ToString() ??
             Svg?.ToString() ??
+            Adjustment?.ToString() ??
             TextToImage?.ToString() ??
             ImageToVideo?.ToString() ??
             TextToSpeech?.ToString()
@@ -1141,7 +1205,7 @@ namespace Shotstack
         /// </summary>
         public bool Validate()
         {
-            return IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && IsTitle && !IsShape && !IsSvg && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && IsShape && !IsSvg && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && IsSvg && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsTextToImage && IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsTextToImage && !IsImageToVideo && IsTextToSpeech;
+            return IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsAdjustment && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsAdjustment && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsAdjustment && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsAdjustment && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsAdjustment && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsAdjustment && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsAdjustment && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsAdjustment && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsAdjustment && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsAdjustment && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && IsTitle && !IsShape && !IsSvg && !IsAdjustment && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && IsShape && !IsSvg && !IsAdjustment && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && IsSvg && !IsAdjustment && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && IsAdjustment && !IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsAdjustment && IsTextToImage && !IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsAdjustment && !IsTextToImage && IsImageToVideo && !IsTextToSpeech || !IsVideo && !IsImage && !IsText && !IsRichText && !IsAudio && !IsLuma && !IsCaption && !IsRichCaption && !IsHtml && !IsHtml5 && !IsTitle && !IsShape && !IsSvg && !IsAdjustment && !IsTextToImage && !IsImageToVideo && IsTextToSpeech;
         }
 
         /// <summary>
@@ -1161,6 +1225,7 @@ namespace Shotstack
             global::System.Func<global::Shotstack.TitleAsset, TResult>? title = null,
             global::System.Func<global::Shotstack.ShapeAsset, TResult>? shape = null,
             global::System.Func<global::Shotstack.SvgAsset, TResult>? svg = null,
+            global::System.Func<global::Shotstack.AdjustmentAsset, TResult>? adjustment = null,
             global::System.Func<global::Shotstack.TextToImageAsset, TResult>? textToImage = null,
             global::System.Func<global::Shotstack.ImageToVideoAsset, TResult>? imageToVideo = null,
             global::System.Func<global::Shotstack.TextToSpeechAsset, TResult>? textToSpeech = null,
@@ -1223,17 +1288,21 @@ namespace Shotstack
             {
                 return svg(__value12);
             }
-            else if (TextToImage is { } __value13 && textToImage != null)
+            else if (Adjustment is { } __value13 && adjustment != null)
             {
-                return textToImage(__value13);
+                return adjustment(__value13);
             }
-            else if (ImageToVideo is { } __value14 && imageToVideo != null)
+            else if (TextToImage is { } __value14 && textToImage != null)
             {
-                return imageToVideo(__value14);
+                return textToImage(__value14);
             }
-            else if (TextToSpeech is { } __value15 && textToSpeech != null)
+            else if (ImageToVideo is { } __value15 && imageToVideo != null)
             {
-                return textToSpeech(__value15);
+                return imageToVideo(__value15);
+            }
+            else if (TextToSpeech is { } __value16 && textToSpeech != null)
+            {
+                return textToSpeech(__value16);
             }
 
             return default(TResult);
@@ -1269,6 +1338,8 @@ namespace Shotstack
 
             global::System.Action<global::Shotstack.SvgAsset>? svg = null,
 
+            global::System.Action<global::Shotstack.AdjustmentAsset>? adjustment = null,
+
             global::System.Action<global::Shotstack.TextToImageAsset>? textToImage = null,
 
             global::System.Action<global::Shotstack.ImageToVideoAsset>? imageToVideo = null,
@@ -1333,17 +1404,21 @@ namespace Shotstack
             {
                 svg?.Invoke(__value12);
             }
-            else if (TextToImage is { } __value13)
+            else if (Adjustment is { } __value13)
             {
-                textToImage?.Invoke(__value13);
+                adjustment?.Invoke(__value13);
             }
-            else if (ImageToVideo is { } __value14)
+            else if (TextToImage is { } __value14)
             {
-                imageToVideo?.Invoke(__value14);
+                textToImage?.Invoke(__value14);
             }
-            else if (TextToSpeech is { } __value15)
+            else if (ImageToVideo is { } __value15)
             {
-                textToSpeech?.Invoke(__value15);
+                imageToVideo?.Invoke(__value15);
+            }
+            else if (TextToSpeech is { } __value16)
+            {
+                textToSpeech?.Invoke(__value16);
             }
         }
 
@@ -1364,6 +1439,7 @@ namespace Shotstack
             global::System.Action<global::Shotstack.TitleAsset>? title = null,
             global::System.Action<global::Shotstack.ShapeAsset>? shape = null,
             global::System.Action<global::Shotstack.SvgAsset>? svg = null,
+            global::System.Action<global::Shotstack.AdjustmentAsset>? adjustment = null,
             global::System.Action<global::Shotstack.TextToImageAsset>? textToImage = null,
             global::System.Action<global::Shotstack.ImageToVideoAsset>? imageToVideo = null,
             global::System.Action<global::Shotstack.TextToSpeechAsset>? textToSpeech = null,
@@ -1426,17 +1502,21 @@ namespace Shotstack
             {
                 svg?.Invoke(__value12);
             }
-            else if (TextToImage is { } __value13)
+            else if (Adjustment is { } __value13)
             {
-                textToImage?.Invoke(__value13);
+                adjustment?.Invoke(__value13);
             }
-            else if (ImageToVideo is { } __value14)
+            else if (TextToImage is { } __value14)
             {
-                imageToVideo?.Invoke(__value14);
+                textToImage?.Invoke(__value14);
             }
-            else if (TextToSpeech is { } __value15)
+            else if (ImageToVideo is { } __value15)
             {
-                textToSpeech?.Invoke(__value15);
+                imageToVideo?.Invoke(__value15);
+            }
+            else if (TextToSpeech is { } __value16)
+            {
+                textToSpeech?.Invoke(__value16);
             }
         }
 
@@ -1473,6 +1553,8 @@ namespace Shotstack
                 typeof(global::Shotstack.ShapeAsset),
                 Svg,
                 typeof(global::Shotstack.SvgAsset),
+                Adjustment,
+                typeof(global::Shotstack.AdjustmentAsset),
                 TextToImage,
                 typeof(global::Shotstack.TextToImageAsset),
                 ImageToVideo,
@@ -1508,6 +1590,7 @@ namespace Shotstack
                 global::System.Collections.Generic.EqualityComparer<global::Shotstack.TitleAsset?>.Default.Equals(Title, other.Title) &&
                 global::System.Collections.Generic.EqualityComparer<global::Shotstack.ShapeAsset?>.Default.Equals(Shape, other.Shape) &&
                 global::System.Collections.Generic.EqualityComparer<global::Shotstack.SvgAsset?>.Default.Equals(Svg, other.Svg) &&
+                global::System.Collections.Generic.EqualityComparer<global::Shotstack.AdjustmentAsset?>.Default.Equals(Adjustment, other.Adjustment) &&
                 global::System.Collections.Generic.EqualityComparer<global::Shotstack.TextToImageAsset?>.Default.Equals(TextToImage, other.TextToImage) &&
                 global::System.Collections.Generic.EqualityComparer<global::Shotstack.ImageToVideoAsset?>.Default.Equals(ImageToVideo, other.ImageToVideo) &&
                 global::System.Collections.Generic.EqualityComparer<global::Shotstack.TextToSpeechAsset?>.Default.Equals(TextToSpeech, other.TextToSpeech)

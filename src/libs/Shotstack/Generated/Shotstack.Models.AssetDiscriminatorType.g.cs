@@ -11,6 +11,10 @@ namespace Shotstack
         /// <summary>
         ///
         /// </summary>
+        Adjustment,
+        /// <summary>
+        ///
+        /// </summary>
         Audio,
         /// <summary>
         ///
@@ -86,6 +90,7 @@ namespace Shotstack
         {
             return value switch
             {
+                AssetDiscriminatorType.Adjustment => "adjustment",
                 AssetDiscriminatorType.Audio => "audio",
                 AssetDiscriminatorType.Caption => "caption",
                 AssetDiscriminatorType.Html => "html",
@@ -112,6 +117,7 @@ namespace Shotstack
         {
             return value switch
             {
+                "adjustment" => AssetDiscriminatorType.Adjustment,
                 "audio" => AssetDiscriminatorType.Audio,
                 "caption" => AssetDiscriminatorType.Caption,
                 "html" => AssetDiscriminatorType.Html,

@@ -112,6 +112,13 @@ namespace Shotstack.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Shotstack.SvgAsset)}");
                 svg = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::Shotstack.AdjustmentAsset? adjustment = default;
+            if (discriminator?.Type == global::Shotstack.AssetDiscriminatorType.Adjustment)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Shotstack.AdjustmentAsset), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Shotstack.AdjustmentAsset> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Shotstack.AdjustmentAsset)}");
+                adjustment = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
             global::Shotstack.TextToImageAsset? textToImage = default;
             if (discriminator?.Type == global::Shotstack.AssetDiscriminatorType.TextToImage)
             {
@@ -161,6 +168,8 @@ namespace Shotstack.JsonConverters
                 shape,
 
                 svg,
+
+                adjustment,
 
                 textToImage,
 
@@ -258,6 +267,12 @@ namespace Shotstack.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Shotstack.SvgAsset), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Shotstack.SvgAsset?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Shotstack.SvgAsset).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickSvg(), typeInfo);
+            }
+            else if (value.IsAdjustment)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Shotstack.AdjustmentAsset), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Shotstack.AdjustmentAsset?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Shotstack.AdjustmentAsset).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickAdjustment(), typeInfo);
             }
             else if (value.IsTextToImage)
             {

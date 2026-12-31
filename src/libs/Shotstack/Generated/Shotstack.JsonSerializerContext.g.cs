@@ -39,6 +39,10 @@ namespace Shotstack
 
             typeof(global::Shotstack.JsonConverters.ClipFilterNullableJsonConverter),
 
+            typeof(global::Shotstack.JsonConverters.ClipBlendModeJsonConverter),
+
+            typeof(global::Shotstack.JsonConverters.ClipBlendModeNullableJsonConverter),
+
             typeof(global::Shotstack.JsonConverters.AssetDiscriminatorTypeJsonConverter),
 
             typeof(global::Shotstack.JsonConverters.AssetDiscriminatorTypeNullableJsonConverter),
@@ -163,6 +167,10 @@ namespace Shotstack
 
             typeof(global::Shotstack.JsonConverters.SvgAssetTypeNullableJsonConverter),
 
+            typeof(global::Shotstack.JsonConverters.AdjustmentAssetTypeJsonConverter),
+
+            typeof(global::Shotstack.JsonConverters.AdjustmentAssetTypeNullableJsonConverter),
+
             typeof(global::Shotstack.JsonConverters.TransitionInJsonConverter),
 
             typeof(global::Shotstack.JsonConverters.TransitionInNullableJsonConverter),
@@ -270,6 +278,14 @@ namespace Shotstack
             typeof(global::Shotstack.JsonConverters.NegativeFilterTypeJsonConverter),
 
             typeof(global::Shotstack.JsonConverters.NegativeFilterTypeNullableJsonConverter),
+
+            typeof(global::Shotstack.JsonConverters.VignetteFilterTypeJsonConverter),
+
+            typeof(global::Shotstack.JsonConverters.VignetteFilterTypeNullableJsonConverter),
+
+            typeof(global::Shotstack.JsonConverters.EffectFilterTypeJsonConverter),
+
+            typeof(global::Shotstack.JsonConverters.EffectFilterTypeNullableJsonConverter),
 
             typeof(global::Shotstack.JsonConverters.OutputFormatJsonConverter),
 
@@ -471,6 +487,8 @@ namespace Shotstack
 
             typeof(global::Shotstack.JsonConverters.OneOfJsonConverter<double?, global::System.Collections.Generic.IList<global::Shotstack.Tween>>),
 
+            typeof(global::Shotstack.JsonConverters.OneOfJsonConverter<double?, global::System.Collections.Generic.IList<global::Shotstack.Tween>>),
+
             typeof(global::Shotstack.JsonConverters.UnixTimestampJsonConverter),
         })]
     #pragma warning restore CS3016
@@ -515,6 +533,7 @@ namespace Shotstack
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.ClipFilter), TypeInfoPropertyName = "ClipFilter2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Shotstack.Filter>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.Filter), TypeInfoPropertyName = "Filter2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.ClipBlendMode), TypeInfoPropertyName = "ClipBlendMode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.OneOf<double?, global::System.Collections.Generic.IList<global::Shotstack.Tween>>), TypeInfoPropertyName = "OneOfDoubleIListTween2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.Transformation))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.VideoAsset))]
@@ -538,6 +557,7 @@ namespace Shotstack
     #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.ShapeAsset))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.SvgAsset))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.AdjustmentAsset))]
     #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.TextToImageAsset))]
     #pragma warning restore CS0618
@@ -641,6 +661,7 @@ namespace Shotstack
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.TitleAssetPosition), TypeInfoPropertyName = "TitleAssetPosition2")]
     #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.SvgAssetType), TypeInfoPropertyName = "SvgAssetType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.AdjustmentAssetType), TypeInfoPropertyName = "AdjustmentAssetType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.TransitionIn), TypeInfoPropertyName = "TransitionIn2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.TransitionOut), TypeInfoPropertyName = "TransitionOut2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.OneOf<string, global::System.Collections.Generic.IList<string>>), TypeInfoPropertyName = "OneOfStringIListString2")]
@@ -675,6 +696,8 @@ namespace Shotstack
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.PixelateFilter))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.RgbSplitFilter))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.NegativeFilter))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.VignetteFilter))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.EffectFilter))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.FilterDiscriminator))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.FilterDiscriminatorType), TypeInfoPropertyName = "FilterDiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.BrightnessFilterType), TypeInfoPropertyName = "BrightnessFilterType2")]
@@ -687,6 +710,8 @@ namespace Shotstack
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.PixelateFilterType), TypeInfoPropertyName = "PixelateFilterType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.RgbSplitFilterType), TypeInfoPropertyName = "RgbSplitFilterType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.NegativeFilterType), TypeInfoPropertyName = "NegativeFilterType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.VignetteFilterType), TypeInfoPropertyName = "VignetteFilterType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.EffectFilterType), TypeInfoPropertyName = "EffectFilterType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.OutputFormat), TypeInfoPropertyName = "OutputFormat2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.OutputResolution), TypeInfoPropertyName = "OutputResolution2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Shotstack.OutputAspectRatio), TypeInfoPropertyName = "OutputAspectRatio2")]
